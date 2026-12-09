@@ -1,0 +1,11 @@
+interface:
+  display_name: "Operate Welvets"
+  short_description: "See what ran and manage your Welvets workspace"
+  default_prompt: "Use $operate-welvet to tell me what my welvets did today."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "welvets"
+      description: "Welvets MCP server"
+      transport: "streamable_http"
+      url: "https://mcp.welvets.com/mcp"

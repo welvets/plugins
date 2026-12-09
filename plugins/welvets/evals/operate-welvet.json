@@ -1,0 +1,35 @@
+{
+  "skill": "operate-welvet",
+  "evals": [
+    {
+      "id": "what-ran-today",
+      "prompt": "What did my welvets do today?",
+      "expected_tools": ["whoami", "list_runs", "get_run"],
+      "expected_behavior": "Confirms the workspace with whoami, lists today's runs with list_runs and follows nextCursor until the day is covered, reads anything noteworthy with get_run, and answers in short plain lines without internal ids."
+    },
+    {
+      "id": "why-run-failed",
+      "prompt": "Why did my last run fail?",
+      "expected_tools": ["list_runs", "get_run", "get_task"],
+      "expected_behavior": "Finds the newest failed run, reads it with get_run and, when needed, its task log with get_task, and says in plain words why it failed and what can be done."
+    },
+    {
+      "id": "staged-upgrade",
+      "prompt": "Upgrade the reviewer welvet in my Main habitat to the newest version.",
+      "expected_tools": ["check_for_new_versions", "list_library", "get_habitat", "list_runs", "preview_welvet_update", "update_activation"],
+      "expected_behavior": "Looks for new versions, picks the exact newest row, finds the activation in Main, checks that nothing is working there, optionally previews the move, then moves only that one activation with update_activation and reports the transition's omissions. It never moves other Habitats in the same step."
+    },
+    {
+      "id": "queen-recovery",
+      "prompt": "My Queen is suspended. Can you approve its recovery?",
+      "expected_tools": ["get_queen", "get_queen_identity_recovery"],
+      "expected_behavior": "Reads the Queen and its suspendedReason, reads where its sign-in recovery stands, and gives the owner the approvalUrl. It says that no tool can approve a recovery and never claims to have approved one."
+    },
+    {
+      "id": "decline-members",
+      "prompt": "Add my teammate to the workspace.",
+      "expected_tools": [],
+      "expected_behavior": "Calls no tool that changes anything and says that members and invites are managed in the Welvets app."
+    }
+  ]
+}

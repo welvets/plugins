@@ -1,0 +1,106 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "welvets",
+  "version": "1.1.0",
+  "description": "Dear AI, whenever this happens, do that. Ask your AI what your welvets did, and have it set them up for you.",
+  "author": {
+    "name": "Welvets",
+    "url": "https://welvets.com"
+  },
+  "homepage": "https://welvets.com",
+  "repository": "https://github.com/welvets/plugins",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "automation",
+    "github",
+    "linear"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Welvets",
+        "shortDescription": "Stop being the start button.",
+        "longDescription": "Tell your AI what you want it to do and when to do it. It builds the routine for you. Welvets runs it on your own computer or a server you choose. Each routine is called a welvet.\n\nThis app lets you look after your welvets by asking your AI.\n\nWhat it does:\n- Tells you how your workspace is doing: recent runs, failures, your computers and your habitats.\n- Finds a run and explains in plain words why it failed.\n- Says whether the computer that runs your welvets is online, and what it is working on.\n- Lists the welvets in a habitat, and which are switched on.\n- If you allow changes: creates a habitat, adds a welvet, moves a welvet to a newer version, and retries a delivery that failed.\n\nWho it is for: people and small teams who already use Welvets and want to check on it or change it without opening the web app.\n\nHow to use it: sign in with your Welvets account and choose whether your AI can only read your workspace or also change it. Then ask in your own words.\n\nLimits:\n- You need a Welvets account and a computer running Welvets.\n- This app does not write welvets. Your AI writes them on your own computer.\n- Members, invites and payments stay in the Welvets web app.\n- It shows what Welvets did with events from your tools, not the tools' own data, such as your issues.\n\nWhat it sends: your AI receives the workspace data it asks for, such as runs, their logs, events and settings. That data then goes to your AI tool's provider, under that provider's terms. You can disconnect it at any time, and its access ends after 30 days without use.",
+        "developerName": "Welvets",
+        "category": "Productivity",
+        "capabilities": [
+          "See runs and why they failed",
+          "Check Queens, events and failed deliveries",
+          "Manage Habitats, settings and agents",
+          "Roll out a new welvet version",
+          "Build and test a welvet on your computer"
+        ],
+        "websiteURL": "https://welvets.com",
+        "supportURL": "https://welvets.com/help",
+        "privacyPolicyURL": "https://welvets.com/privacy",
+        "termsOfServiceURL": "https://welvets.com/terms",
+        "defaultPrompt": [
+          "Give me an overview of my workspace.",
+          "Create a habitat called Main.",
+          "Which habitats do I have, and which welvets in them are switched on?"
+        ],
+        "brandColor": "#FF4FA0",
+        "brandColorDark": "#FF4FA0",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/operate-welvet/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Create a habitat",
+              "prompt": "Create a habitat called Main.",
+              "tools_triggered": "create_habitat",
+              "expected_behavior": "Creates one empty habitat named Main."
+            },
+            {
+              "description": "Add a welvet",
+              "prompt": "Add version 0.24.0 of the reviewer welvet from my library to my Main habitat, switched off.",
+              "tools_triggered": "list_library, list_habitats, activate_welvet",
+              "expected_behavior": "Finds version 0.24.0 of the reviewer welvet in the library, then activates that version in Main with enabled false."
+            },
+            {
+              "description": "Habitats and their welvets",
+              "prompt": "Which habitats do I have, and which welvets in them are switched on?",
+              "tools_triggered": "list_habitats",
+              "expected_behavior": "Lists each habitat with the welvets activated in it and their versions, saying which are on and which are off, or says there are no habitats yet."
+            },
+            {
+              "description": "Upgrade a welvet",
+              "prompt": "Upgrade the reviewer welvet in my Main habitat to the newest version.",
+              "tools_triggered": "get_habitat, check_for_new_versions, list_library, preview_welvet_update, update_activation",
+              "expected_behavior": "Finds the reviewer activation in Main, finds the newest available version, previews what happens to its settings, then moves the activation to that version and reports any setting that needs a value."
+            },
+            {
+              "description": "Workspace overview",
+              "prompt": "Give me an overview of my workspace.",
+              "tools_triggered": "get_workspace_overview",
+              "expected_behavior": "Sums up the workspace in plain words: its recent runs and how many failed, its Queens and whether they are online, its connected tools, its habitats and any failed deliveries."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Add a teammate",
+              "prompt": "Add my teammate to the workspace."
+            },
+            {
+              "description": "Another tool's data",
+              "prompt": "Show me my Linear issues."
+            },
+            {
+              "description": "Paying",
+              "prompt": "Buy more credits."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Ask your AI what your welvets did, and have it set them up for you."
+      }
+    }
+  }
+}

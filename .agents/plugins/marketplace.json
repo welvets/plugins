@@ -1,0 +1,22 @@
+{
+  "name": "welvets",
+  "interface": {
+    "displayName": "Welvets"
+  },
+  "plugins": [
+    {
+      "name": "welvets",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/welvets/plugins.git",
+        "path": "./plugins/welvets",
+        "ref": "v1.1.0"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

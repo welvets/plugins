@@ -1,0 +1,11 @@
+interface:
+  display_name: "Develop a welvet"
+  short_description: "Build and test a welvet on your computer"
+  default_prompt: "Use $develop-welvet to create my first welvet, or to build or change a welvet and test it on this computer."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "welvets"
+      description: "Welvets MCP server, used only for an approved Habitat try"
+      transport: "streamable_http"
+      url: "https://mcp.welvets.com/mcp"

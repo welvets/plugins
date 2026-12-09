@@ -1,0 +1,30 @@
+{
+  "name": "welvets",
+  "owner": {
+    "name": "Welvets",
+    "email": "contact@welvets.com",
+    "url": "https://welvets.com"
+  },
+  "description": "The Welvets plugin for Claude Code.",
+  "plugins": [
+    {
+      "name": "welvets",
+      "displayName": "Welvets",
+      "description": "Dear AI, whenever this happens, do that. Ask your AI what your welvets did, and have it set them up for you.",
+      "author": {
+        "name": "Welvets",
+        "url": "https://welvets.com"
+      },
+      "homepage": "https://welvets.com",
+      "repository": "https://github.com/welvets/plugins",
+      "license": "MIT",
+      "category": "development",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/welvets/plugins.git",
+        "path": "plugins/welvets",
+        "ref": "v1.1.0"
+      }
+    }
+  ]
+}
