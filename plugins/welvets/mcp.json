@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationUrl": "https://auth.welvets.com/realms/welvets/protocol/openid-connect/auth",
+            "tokenUrl": "https://auth.welvets.com/realms/welvets/protocol/openid-connect/token",
             "client": {
               "mode": "provided",
               "clientId": "welvets-chatgpt"
