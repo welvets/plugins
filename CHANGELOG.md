@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- The ChatGPT server settings now name the sign-in and token addresses.
+
 ## 1.1.0
 
 - New listing words for Claude and ChatGPT, and review cases that work in a new Welvets account.
