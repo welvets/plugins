@@ -2,9 +2,9 @@
 
 Tell your AI what you want it to do and when to do it. It builds the routine for you. Welvets runs it on your own computer or a server you choose. Each routine is called a welvet.
 
-This app lets you look after your welvets by asking your AI. Ask why a run failed, whether your computer is ready to run them, or which welvets are switched on. If you allow it, your AI can also make changes for you: create a habitat, add a welvet, move a welvet to a newer version, or retry a delivery that failed.
+This app lets you look after your welvets by asking your AI. Ask why a run failed, whether your computer is ready to run them, or which welvets are switched on. Your AI can also make changes for you: create a habitat, add a welvet, move a welvet to a newer version, or retry a delivery that failed.
 
-To use it, sign in with your Welvets account and choose whether your AI can only read your workspace or also change it. Then ask in your own words.
+To use it, sign in with your Welvets account and allow your AI to read and change your workspace. Then ask in your own words.
 
 You need a Welvets account and a computer running Welvets. Members, invites and payments stay in the Welvets web app.
 

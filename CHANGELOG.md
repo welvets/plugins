@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- The Claude and ChatGPT descriptions say that signing in lets your AI read and change your workspace.
+
 ## 1.1.1
 
 - The ChatGPT server settings now name the sign-in and token addresses.
