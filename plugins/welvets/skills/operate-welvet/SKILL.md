@@ -5,9 +5,9 @@ description: Operates a person's Welvets workspace through the Welvets MCP tools
 
 # Operate Welvets
 
-Read https://welvets.com/help/agents.md first for any question about Welvets
-itself. The MCP tools list and change things in the person's workspace; they
-don't explain the product, and that guide does.
+The MCP tools list and change things in the person's workspace, and this skill
+explains how to use them. Welvets' public guide for AI agents,
+https://welvets.com/help/agents.md, describes the product itself.
 
 This skill covers connecting, the tools and when to use each, the `read` and
 `manage` access levels, and three worked flows: what the welvets did, a staged

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.5
+
+- The skills link to Welvets' public guides instead of asking the AI to read
+  them first.
+
 ## 1.1.4
 
 - The plugin icon now lives at `.claude-plugin/icon.png`, where Claude's

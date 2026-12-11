@@ -5,8 +5,8 @@ description: Develops a welvet's code on the person's own computer through a sho
 
 # Develop a welvet
 
-Read https://welvets.com/help/agents.md first for any question about Welvets
-itself, and https://welvets.com/help/the-model.md before writing a welvet.
+Welvets' public guides describe the product (https://welvets.com/help/agents.md)
+and how a welvet works (https://welvets.com/help/the-model.md).
 
 Produce the requested behaviour locally with the smallest trustworthy
 validation loop. Stop when that behaviour is demonstrated. Don't turn
