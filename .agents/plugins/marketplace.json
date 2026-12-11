@@ -7,10 +7,8 @@
     {
       "name": "welvets",
       "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/welvets/plugins.git",
-        "path": "./plugins/welvets",
-        "ref": "v1.1.5"
+        "source": "local",
+        "path": "./plugins/welvets"
       },
       "policy": {
         "installation": "AVAILABLE",

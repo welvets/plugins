@@ -9,3 +9,6 @@ dependencies:
       description: "Welvets MCP server, used only for an approved Habitat try"
       transport: "streamable_http"
       url: "https://mcp.welvets.com/mcp"
+policy:
+  products:
+    - CODEX

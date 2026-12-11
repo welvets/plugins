@@ -141,21 +141,21 @@ Save both next to the `first-welvet` folder, not inside it.
    > separate Habitat, such as "first welvet", and turn the starter on there?
    > It runs every 10 minutes until it is paused.
 
-5. With permission, follow [habitat-mcp.md](habitat-mcp.md): `whoami`
-   (`manage` access), `list_queens` (the Queen is online), `list_library` (the
-   `first-welvet` row with version `working`), `create_habitat`, then
-   `activate_welvet` with the new Habitat's id as `habitat`,
+5. With permission, follow [habitat-mcp.md](habitat-mcp.md): `welvets:whoami`
+   (`manage` access), `welvets:list_queens` (the Queen is online), `welvets:list_library` (the
+   `first-welvet` row with version `working`), `welvets:create_habitat`, then
+   `welvets:activate_welvet` with the new Habitat's id as `habitat`,
    `welvetId: "first-welvet"`, `version: "working"`, the listed
    `runtimeSource` copied exactly, and `enabled: true`.
 6. The first tick comes at the next 10-minute mark in UTC. After it, call
-   `list_runs` with the new Habitat's id as `habitat`,
-   `welvet: "first-welvet"` and `system: true`, then `get_run` for the run.
+   `welvets:list_runs` with the new Habitat's id as `habitat`,
+   `welvet: "first-welvet"` and `system: true`, then `welvets:get_run` for the run.
    Tell the person that tick runs appear in Activity only with "show system
-   runs" on. If no run appears after the mark, check that `list_queens` shows
-   the Queen online and that `get_queen` lists `node` as available, at version
+   runs" on. If no run appears after the mark, check that `welvets:list_queens` shows
+   the Queen online and that `welvets:get_queen` lists `node` as available, at version
    24 or later.
-7. Report the run's outcome, then offer to pause it (`update_activation` with
-   `enabled: false`), remove the activation (`deactivate_welvet`), or detach
+7. Report the run's outcome, then offer to pause it (`welvets:update_activation` with
+   `enabled: false`), remove the activation (`welvets:deactivate_welvet`), or detach
    the working copy (`<queen> local remove --id first-welvet --yes`, which
    leaves the files alone). Do each only when the person agrees.
 

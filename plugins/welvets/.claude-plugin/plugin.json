@@ -1,8 +1,8 @@
 {
   "name": "welvets",
   "displayName": "Welvets",
-  "version": "1.1.5",
-  "description": "Dear AI, whenever this happens, do that. Ask your AI what your welvets did, and have it set them up for you.",
+  "version": "1.2.0",
+  "description": "Welvets runs the routines your AI builds, on your own computer or a server you choose. Ask your AI to check on them, set them up or build new ones.",
   "author": {
     "name": "Welvets",
     "url": "https://welvets.com"
@@ -16,9 +16,8 @@
     "github",
     "linear"
   ],
-  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://welvets.com/help/agents.md",
-  "supportUrl": "https://welvets.com/help",
+  "supportUrl": "https://discord.gg/YQySmNrT2T",
   "privacyPolicyUrl": "https://welvets.com/privacy",
   "termsOfServiceUrl": "https://welvets.com/terms"
 }

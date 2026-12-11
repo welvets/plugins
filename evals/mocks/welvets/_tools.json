@@ -1,0 +1,600 @@
+{
+  "tools": [
+    {
+      "name": "whoami",
+      "title": "Who am I",
+      "description": "Use this when you need to know who is signed in, which Welvets workspace the tools act in, and whether the token can change things (scope manage) or only read. It also returns helpUrl, a link to Welvets' help for the person. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Who am I",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_workspace_overview",
+      "title": "Workspace overview",
+      "description": "Use this when the person asks how their workspace is doing overall: recent runs, which Queens are online, connections, the latest events from each source, Habitats, how many deliveries failed, and counts of events and successful runs for a period. Each section answers on its own: one that fails says so and the rest still answer. Usage is not offered here. Runs are capped at the latest 100. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "description": "The sections to include. All of them when left out: runs, queens, connections, sources, usage, habitats, deadLetters (failed deliveries) and summary (counts).",
+            "items": {
+              "type": "string",
+              "enum": [
+                "runs",
+                "queens",
+                "connections",
+                "sources",
+                "usage",
+                "habitats",
+                "deadLetters",
+                "summary"
+              ]
+            }
+          },
+          "range": {
+            "type": "string",
+            "description": "The period the summary counts: 7d (the default), 30d, period (this calendar month, UTC) or since-visit (from since).",
+            "enum": [
+              "7d",
+              "30d",
+              "period",
+              "since-visit"
+            ]
+          },
+          "since": {
+            "type": "string",
+            "description": "With range since-visit only: the start, a UTC time on a five-minute mark within the last hour, such as 2026-01-01T10:05:00Z."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Workspace overview",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_runs",
+      "title": "List runs",
+      "description": "Use this when the person asks what their Welvets did, or which runs failed or are working. Newest first, at most 1000 a page, with nextCursor for the next page. Match checks that never became a run are left out unless checks is true, and then only recorded checks are listed: failed ones, and every check of a Habitat that records checks. With status working it returns every working run in one page, and capped is true when there are more than limit. It shows no logs. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "habitat": {
+            "type": "string",
+            "description": "Only runs in this Habitat: its id, or its exact name."
+          },
+          "welvet": {
+            "type": "string",
+            "description": "Only runs of this Welvet id."
+          },
+          "source": {
+            "type": "string",
+            "description": "Only runs for events from this source.",
+            "enum": [
+              "linear",
+              "github",
+              "custom"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "Only runs in this status.",
+            "enum": [
+              "queued",
+              "checking",
+              "working",
+              "done",
+              "failed"
+            ]
+          },
+          "event": {
+            "type": "string",
+            "description": "Only runs for this event id."
+          },
+          "system": {
+            "type": "boolean",
+            "description": "true to include runs for Welvets' own scheduled events."
+          },
+          "checks": {
+            "type": "boolean",
+            "description": "true to include recorded match checks."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "How many runs to return, from 1 to 1000. The default is 100."
+          },
+          "cursor": {
+            "type": "string",
+            "description": "nextCursor from the previous page, to read the next one."
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List runs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_run",
+      "title": "Run details",
+      "description": "Use this when the person asks about one run, such as \"why did my last run fail?\". It returns the run, its task and one page of the task's log (at most 44 chunks; logAfterSeq reads further). A run still waiting for a Queen has no task or log yet. A part that can't be read is named in missing. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "runId": {
+            "type": "string",
+            "description": "The run's id."
+          },
+          "logAfterSeq": {
+            "type": "integer",
+            "description": "Read log chunks after this position; nextSeq from the previous page. Starts at the beginning."
+          },
+          "logLimit": {
+            "type": "integer",
+            "description": "How many log chunks to read, from 1 to 5000. The default is 500; a page holds at most 44."
+          }
+        },
+        "required": [
+          "runId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Run details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_task",
+      "title": "Task details",
+      "description": "Use this when the person asks about one task or wants to read its output. It returns the task and one page of its log (at most 44 chunks; logAfterSeq reads further). A log that can't be read is named in missing. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "taskId": {
+            "type": "string",
+            "description": "The task's id."
+          },
+          "logAfterSeq": {
+            "type": "integer",
+            "description": "Read log chunks after this position; nextSeq from the previous page. Starts at the beginning."
+          },
+          "logLimit": {
+            "type": "integer",
+            "description": "How many log chunks to read, from 1 to 5000. The default is 500; a page holds at most 44."
+          }
+        },
+        "required": [
+          "taskId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Task details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_habitats",
+      "title": "List Habitats",
+      "description": "Use this when the person asks which Habitats they have or which Welvets are switched on where. A Habitat is a group of activated Welvets, each an exact version with its own settings. It lists every Habitat (at most 64) with its activations. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List Habitats",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_habitat",
+      "title": "Habitat details",
+      "description": "Use this when the person asks about one Habitat: its activations, their versions and settings, which agents they act as, and settings that are missing. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "habitat": {
+            "type": "string",
+            "description": "The Habitat: its id, or its exact name."
+          }
+        },
+        "required": [
+          "habitat"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Habitat details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_habitat",
+      "title": "Create Habitat",
+      "description": "Use this when the person wants a new Habitat. It creates one empty Habitat with this name; Welvets are activated in it separately. Each call creates another Habitat, even with a name already in use.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The Habitat's name."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Create Habitat",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_library",
+      "title": "List library",
+      "description": "Use this when the person asks which Welvets or versions they can activate. It lists every package and Queen-local Welvet in the workspace's library with its versions, settings and whether each version is available, plus the enrichers and setting types. It only reads what the library holds: it doesn't look for newly published versions and changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List library",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "preview_welvet_update",
+      "title": "Preview Welvet update",
+      "description": "Use this when the person wants to upgrade or change a Welvet in a Habitat and you need to know what happens to its settings first. It shows the settings the activation would have at the target version, where each comes from, which old ones would be dropped and why, and which would still be missing. It also gives concurrencyToken for the update. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "habitat": {
+            "type": "string",
+            "description": "The Habitat: its id, or its exact name."
+          },
+          "activationId": {
+            "type": "string",
+            "description": "The activation to move."
+          },
+          "targetVersion": {
+            "type": "string",
+            "description": "The exact version to move to."
+          },
+          "runtimeSource": {
+            "type": "object",
+            "description": "For a Welvet that lives on a Queen instead of in the library: {type: \"local\", queenId, channel: \"working\" or \"version\", revision}."
+          }
+        },
+        "required": [
+          "habitat",
+          "activationId",
+          "targetVersion"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Preview Welvet update",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "activate_welvet",
+      "title": "Activate Welvet",
+      "description": "Use this when the person wants a Welvet to start working in a Habitat. It adds an activation of an exact library version (or a Queen-local Welvet, with runtimeSource) with these settings; it is on unless enabled is false. A Welvet that writes in GitHub needs a GitHub agent bound to the activation before it can write, so activate it with enabled false until then. Each call adds another activation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "habitat": {
+            "type": "string",
+            "description": "The Habitat: its id, or its exact name."
+          },
+          "welvetId": {
+            "type": "string",
+            "description": "The Welvet's id."
+          },
+          "version": {
+            "type": "string",
+            "description": "The exact version."
+          },
+          "runtimeSource": {
+            "type": "object",
+            "description": "For a Welvet that lives on a Queen instead of in the library: {type: \"local\", queenId, channel: \"working\" or \"version\", revision}."
+          },
+          "overrides": {
+            "type": "object",
+            "description": "Its settings, by name."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "false to add it switched off. It is on when left out."
+          }
+        },
+        "required": [
+          "habitat",
+          "welvetId",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Activate Welvet",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "update_activation",
+      "title": "Update activation",
+      "description": "Use this when the person wants to upgrade a Welvet in a Habitat, change its settings, or switch it on or off. overrideChanges sets the named settings (null clears one) and keeps the rest; overrides replaces them all. A version change without overrides carries its settings over to the new version, and registers a released version the library doesn't have yet from the Welvet's own package source. When a bound GitHub agent's installation lacks access the new version needs, it is refused, naming what to allow on GitHub.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "habitat": {
+            "type": "string",
+            "description": "The Habitat: its id, or its exact name."
+          },
+          "activationId": {
+            "type": "string",
+            "description": "The activation."
+          },
+          "version": {
+            "type": "string",
+            "description": "The exact version to move to."
+          },
+          "runtimeSource": {
+            "type": "object",
+            "description": "For a Welvet that lives on a Queen instead of in the library: {type: \"local\", queenId, channel: \"working\" or \"version\", revision}."
+          },
+          "concurrencyToken": {
+            "type": "string",
+            "description": "The token from the update preview, so the update fails if the activation changed since."
+          },
+          "overrides": {
+            "type": "object",
+            "description": "Every setting, replacing the current ones."
+          },
+          "overrideChanges": {
+            "type": "object",
+            "description": "Only the settings to change, by name; null clears one."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "true to switch it on, false to switch it off."
+          }
+        },
+        "required": [
+          "habitat",
+          "activationId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Update activation",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "deactivate_welvet",
+      "title": "Deactivate Welvet",
+      "description": "Use this when the person wants a Welvet to stop working in a Habitat for good. It removes the activation with its settings and agent bindings; runs already recorded stay. To pause it instead, switch it off with the activation update. It can't be undone.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "habitat": {
+            "type": "string",
+            "description": "The Habitat: its id, or its exact name."
+          },
+          "activationId": {
+            "type": "string",
+            "description": "The activation."
+          }
+        },
+        "required": [
+          "habitat",
+          "activationId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Deactivate Welvet",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "register_welvet_package",
+      "title": "Register Welvet package",
+      "description": "Use this when the person has published a finished Welvet package and wants it in their library. It downloads the package from the public GHCR image or HTTPS archive given, checks it and adds that version to the library; nothing is activated. A package that fails a check is refused, naming what to fix.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "artifactType": {
+            "type": "string",
+            "description": "github-oci for a GHCR image, https-archive for an archive at an HTTPS address.",
+            "enum": [
+              "github-oci",
+              "https-archive"
+            ]
+          },
+          "image": {
+            "type": "string",
+            "description": "For github-oci: the image, such as ghcr.io/owner/name."
+          },
+          "tag": {
+            "type": "string",
+            "description": "For github-oci: the image tag."
+          },
+          "url": {
+            "type": "string",
+            "description": "For https-archive: the archive's HTTPS address."
+          },
+          "requireSignature": {
+            "type": "boolean",
+            "description": "true to refuse an image without a valid signature."
+          },
+          "sourceRepositoryUrl": {
+            "type": "string",
+            "description": "The package's source repository, to show in the library."
+          }
+        },
+        "required": [
+          "artifactType"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Register Welvet package",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "check_for_new_versions",
+      "title": "Check for new versions",
+      "description": "Use this when the person wants the newest versions of their Welvets, or a version they published is missing from the library. It looks up every GHCR image the library registers and adds each newly published version; nothing is activated or upgraded. Versions it can't add are listed with the reason.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check for new versions",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_queens",
+      "title": "List Queens",
+      "description": "Use this when the person asks which Queens they have or whether they are online. A Queen is the Welvets program on the person's own computer that runs Welvets. It lists each Queen with its status and when it was last seen. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List Queens",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_queen",
+      "title": "Queen details",
+      "description": "Use this when the person asks about one Queen, such as \"is my Queen online and what is it doing?\". It returns its status, the coding agents and tools it reports, and its installed Welvets; with welvetId, that one installed Welvet instead of the list. A part that can't be read is named in missing. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queenId": {
+            "type": "string",
+            "description": "The Queen's id."
+          },
+          "welvetId": {
+            "type": "string",
+            "description": "Only this installed Welvet."
+          }
+        },
+        "required": [
+          "queenId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Queen details",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_queen_identity_recovery",
+      "title": "Queen identity recovery",
+      "description": "Use this when a Queen can't connect because Welvets rejected its credential, and the owner asks whether it asked to recover its identity. It says where the request stands: pending-approval, approved, recovered or expired. A pending request carries approvalUrl, the web page where the owner approves it; it can't be approved here. Not found means no recovery has started. This is not the recovery of stuck claims. Only an owner can read it. It changes nothing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "queenId": {
+            "type": "string",
+            "description": "The Queen."
+          }
+        },
+        "required": [
+          "queenId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Queen identity recovery",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

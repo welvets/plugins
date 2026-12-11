@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "welvets",
-  "version": "1.1.5",
-  "description": "Dear AI, whenever this happens, do that. Ask your AI what your welvets did, and have it set them up for you.",
+  "version": "1.2.0",
+  "description": "Welvets runs the routines your AI builds, on your own computer or a server you choose. Ask your AI to check on them, set them up or build new ones.",
   "author": {
     "name": "Welvets",
     "url": "https://welvets.com"
@@ -20,30 +20,30 @@
     "com.openai": {
       "interface": {
         "displayName": "Welvets",
-        "shortDescription": "Stop being the start button.",
-        "longDescription": "Tell your AI what you want it to do and when to do it. It builds the routine for you. Welvets runs it on your own computer or a server you choose. Each routine is called a welvet.\n\nThis app lets you look after your welvets by asking your AI.\n\nWhat it does:\n- Tells you how your workspace is doing: recent runs, failures, your computers and your habitats.\n- Finds a run and explains in plain words why it failed.\n- Says whether the computer that runs your welvets is online, and what it is working on.\n- Lists the welvets in a habitat, and which are switched on.\n- Makes changes for you: creates a habitat, adds a welvet, moves a welvet to a newer version, and retries a delivery that failed.\n\nWho it is for: people and small teams who already use Welvets and want to check on it or change it without opening the web app.\n\nHow to use it: sign in with your Welvets account and allow your AI to read and change your workspace. Then ask in your own words.\n\nLimits:\n- You need a Welvets account and a computer running Welvets.\n- This app does not write welvets. Your AI writes them on your own computer.\n- Members, invites and payments stay in the Welvets web app.\n- It shows what Welvets did with events from your tools, not the tools' own data, such as your issues.\n\nWhat it sends: your AI receives the workspace data it asks for, such as runs, their logs, events and settings. That data then goes to your AI tool's provider, under that provider's terms. You can disconnect it at any time, and its access ends after 30 days without use.",
+        "shortDescription": "Check and build your welvets",
+        "longDescription": "Tell your AI what you want it to do and when to do it. It builds the routine for you. Welvets runs it on your own computer or a server you choose. Each routine is called a welvet.\n\nThis plugin lets you look after your welvets by asking your AI, and build new ones in Codex.\n\nWhat it does:\n- Tells you how your workspace is doing: recent runs, failures, your computers and your habitats.\n- Finds a run and explains in plain words why it failed.\n- Says whether the computer that runs your welvets is online, and what it is working on.\n- Lists the welvets in a habitat, and which are switched on.\n- Makes changes for you: creates a habitat, adds a welvet, moves a welvet to a newer version, and retries a delivery that failed.\n- In Codex, helps you write, test and try a welvet on your own computer. It runs Welvets' Queen program and your project's own build and test commands there.\n\nWho it is for: people and small teams who use Welvets and want to check on it, change it or build welvets without opening the web app.\n\nHow to use it: sign in with your Welvets account and allow your AI to read and change your workspace. Then ask in your own words.\n\nLimits:\n- You need a Welvets account and a computer running Welvets.\n- Building a welvet needs Codex on your computer. It isn't available in ChatGPT chat.\n- Members, invites and payments stay in the Welvets web app.\n- It shows what Welvets did with events from your tools, not the tools' own data, such as your issues.\n\nWhat it sends: your AI receives the workspace data it asks for, such as runs, their logs, events and settings. That data then goes to your AI tool's provider, under that provider's terms. You can disconnect it at any time, and its access ends after 30 days without use.\n\nHelp: our Discord community, https://discord.gg/YQySmNrT2T. Security reports: contact@welvets.com.",
         "developerName": "Welvets",
-        "category": "Productivity",
+        "category": "Developer Tools",
         "capabilities": [
-          "See runs and why they failed",
-          "Check Queens, events and failed deliveries",
-          "Manage Habitats, settings and agents",
-          "Roll out a new welvet version",
-          "Build and test a welvet on your computer"
+          "Explain why a run failed",
+          "Check your workspace and computers",
+          "Set up and update welvets",
+          "Retry a failed delivery",
+          "Build and test a welvet in Codex"
         ],
         "websiteURL": "https://welvets.com",
-        "supportURL": "https://welvets.com/help",
+        "supportURL": "https://discord.gg/YQySmNrT2T",
         "privacyPolicyURL": "https://welvets.com/privacy",
         "termsOfServiceURL": "https://welvets.com/terms",
         "defaultPrompt": [
           "Give me an overview of my workspace.",
-          "Create a habitat called Main.",
-          "Which habitats do I have, and which welvets in them are switched on?"
+          "Which habitats do I have, and which welvets in them are switched on?",
+          "Is the computer that runs my welvets online?"
         ],
         "brandColor": "#FF4FA0",
         "brandColorDark": "#FF4FA0",
-        "composerIcon": "./.claude-plugin/icon.png",
-        "logo": "./.claude-plugin/icon.png"
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
       },
       "onboardingSkill": "./skills/operate-welvet/SKILL.md",
       "review": {
@@ -96,10 +96,11 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "This plugin does not sell products or process payments."
+        "commerce_description": "This plugin does not sell products or process payments.",
+        "demo_recording_url": "https://youtu.be/D4L6AJsAG8M"
       },
       "publication": {
-        "release_notes": "Ask your AI what your welvets did, and have it set them up for you."
+        "release_notes": "Starter prompts only read your workspace. Help is in our Discord community."
       }
     }
   }
