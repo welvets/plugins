@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "welvets",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "Dear AI, whenever this happens, do that. Ask your AI what your welvets did, and have it set them up for you.",
   "author": {
     "name": "Welvets",
