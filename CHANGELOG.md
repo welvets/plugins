@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.3
+
+- The ChatGPT server settings now live outside the plugin folder, and the
+  release adds them to the ChatGPT package.
+
 ## 1.1.2
 
 - The Claude and ChatGPT descriptions say that signing in lets your AI read and change your workspace.

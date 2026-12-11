@@ -23,7 +23,7 @@
         "source": "git-subdir",
         "url": "https://github.com/welvets/plugins.git",
         "path": "plugins/welvets",
-        "ref": "v1.1.2"
+        "ref": "v1.1.3"
       }
     }
   ]

@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           repository: ${{ secrets.AI_APP_CHECK_REPO }}
-          ref: v1.0.0
+          ref: v1.1.0
           ssh-key: ${{ secrets.AI_APP_CHECK_KEY }}
           path: .ai-app-check
           persist-credentials: false
