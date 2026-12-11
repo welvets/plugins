@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           repository: ${{ secrets.AI_APP_CHECK_REPO }}
-          ref: v1.0.0
+          ref: v1.1.0
           ssh-key: ${{ secrets.AI_APP_CHECK_KEY }}
           path: .ai-app-check
           persist-credentials: false
@@ -55,12 +55,13 @@ jobs:
           command: plugin
           product: welvets
 
-      # From the tagged tree, so the zip holds exactly the committed plugin
-      # folder, with plugin.json at its root, and no local or system files.
+      # ChatGPT needs mcp.json at the zip's root, but Anthropic refuses it in
+      # the plugin folder, so it lives in openai/ and joins the zip here. Both
+      # come from the tagged checkout, so the zip holds only committed files.
       - name: Build welvets.zip
         run: |
           mkdir -p dist
-          git archive --format=zip -o dist/welvets.zip "$TAG:plugins/welvets"
+          git archive --format=zip -o dist/welvets.zip --add-file=openai/mcp.json "$TAG:plugins/welvets"
 
       - uses: ./.ai-app-check
         with:
