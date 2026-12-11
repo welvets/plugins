@@ -1,7 +1,7 @@
 {
   "name": "welvets",
   "displayName": "Welvets",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "description": "Dear AI, whenever this happens, do that. Ask your AI what your welvets did, and have it set them up for you.",
   "author": {
     "name": "Welvets",
@@ -16,7 +16,7 @@
     "github",
     "linear"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://welvets.com/help/agents.md",
   "supportUrl": "https://welvets.com/help",
   "privacyPolicyUrl": "https://welvets.com/privacy",

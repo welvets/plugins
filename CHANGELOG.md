@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.4
+
+- The plugin icon now lives at `.claude-plugin/icon.png`, where Claude's
+  plugin directory looks for it. ChatGPT uses the same file.
+
 ## 1.1.3
 
 - The ChatGPT server settings now live outside the plugin folder, and the
