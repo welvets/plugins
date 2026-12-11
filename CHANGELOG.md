@@ -1,14 +1,35 @@
 # Changelog
 
+## 1.2.0
+
+- The Claude plugin folder holds only Claude's files: its manifest, server
+  settings, skills, README and licence. It has no icon.
+- The ChatGPT package is built from its own folder, `openai/`, with its own
+  manifest, server settings and icons, plus the shared skills, README and
+  licence.
+- The skills carry the guidance they need. They no longer ask the AI to read a
+  web page for how to behave, run commands that change your AI tool's
+  settings, or explain API tokens. To sign in again, use `/mcp` in Claude
+  Code, or the plugin's Welvets entry under Connectors on claude.ai and in
+  Cowork.
+- The skills name each Welvets tool in full, as `welvets:<tool>`, and no longer
+  copy the tool list.
+- Codex's steps to add the Welvets server by hand are in this repo's README,
+  with the server name `welvets`.
+- Test cases for the skills run with `claude plugin eval`, outside the plugin
+  folder.
+- New listing words and starter prompts. The support link is the Discord
+  community.
+
 ## 1.1.5
 
-- The skills link to Welvets' public guides instead of asking the AI to read
-  them first.
+- The opening lines of both skills link to Welvets' public guides instead of
+  asking the AI to read them first.
 
 ## 1.1.4
 
-- The plugin icon now lives at `.claude-plugin/icon.png`, where Claude's
-  plugin directory looks for it. ChatGPT uses the same file.
+- The plugin icon moved to `.claude-plugin/icon.png`, and the ChatGPT manifest
+  points at the same file.
 
 ## 1.1.3
 

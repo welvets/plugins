@@ -10,7 +10,7 @@
     {
       "name": "welvets",
       "displayName": "Welvets",
-      "description": "Dear AI, whenever this happens, do that. Ask your AI what your welvets did, and have it set them up for you.",
+      "description": "Welvets runs the routines your AI builds, on your own computer or a server you choose. Ask your AI to check on them, set them up or build new ones.",
       "author": {
         "name": "Welvets",
         "url": "https://welvets.com"
@@ -19,12 +19,7 @@
       "repository": "https://github.com/welvets/plugins",
       "license": "MIT",
       "category": "development",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/welvets/plugins.git",
-        "path": "plugins/welvets",
-        "ref": "v1.1.5"
-      }
+      "source": "./plugins/welvets"
     }
   ]
 }

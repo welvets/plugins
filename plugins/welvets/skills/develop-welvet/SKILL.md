@@ -5,8 +5,9 @@ description: Develops a welvet's code on the person's own computer through a sho
 
 # Develop a welvet
 
-Welvets' public guides describe the product (https://welvets.com/help/agents.md)
-and how a welvet works (https://welvets.com/help/the-model.md).
+This skill and its references carry what you need to build a welvet. Links to
+welvets.com in them are for the person, who can read more there: how a welvet
+works is at https://welvets.com/help/the-model.md.
 
 Produce the requested behaviour locally with the smallest trustworthy
 validation loop. Stop when that behaviour is demonstrated. Don't turn
@@ -14,8 +15,7 @@ development into a release.
 
 In the commands below, `<queen>` stands for the full path of the Queen
 program. Its installer doesn't add it to `PATH`: it prints the path after
-`installed`, and https://welvets.com/help/tools.md lists where a new install
-puts it on each system. When `WELVETS_QUEEN_BIN` is set, it holds that path.
+`installed`. When `WELVETS_QUEEN_BIN` is set, it holds that path.
 
 ## Core rules
 
@@ -34,6 +34,13 @@ puts it on each system. When `WELVETS_QUEEN_BIN` is set, it holds that path.
 - Write an enricher only when `match` needs data the event lacks; otherwise
   fetch it in `run`. An enricher only reads. Read
   [references/enrichers.md](references/enrichers.md) first.
+- A Linear delegation event carries the ticket's team but not its project. To
+  start only for tickets in one project, listen for
+  `enriched.linear-issue-project`, which Welvets' own Linear project enricher
+  publishes once a workspace owner switches it on, instead of writing an
+  enricher, as
+  [the worked sketch](references/enrichers.md#worked-sketch-the-linear-tickets-project)
+  shows.
 - A run's GitHub token carries only the permissions `githubAccess` declares,
   for the activation's repositories:
   [Access a run gets](https://welvets.com/help/what-welvets-does.md#access-a-run-gets).

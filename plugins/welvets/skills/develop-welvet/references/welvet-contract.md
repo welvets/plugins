@@ -151,8 +151,8 @@ decides whether to act on it.
   event. Name only what the welvet uses, for example
   `"requiresProviders": ["github"]`; a GitHub token also needs the
   activation's `welvets.github.repositories`.
-- **Find tick runs** by passing `system: true` to `list_runs` and
-  `list_events`. Tick runs are system runs, hidden in Activity and in those
+- **Find tick runs** by passing `system: true` to `welvets:list_runs` and
+  `welvets:list_events`. Tick runs are system runs, hidden in Activity and in those
   lists by default.
 - **One interval for everyone.** There is no cron syntax, no schedule per
   welvet or activation, and nothing finer than 10 minutes.

@@ -39,13 +39,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Check that the manifests and marketplaces are at this tag
+      - name: Check that the manifests are at this tag
         run: node .github/scripts/version.mjs "$TAG"
 
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           repository: ${{ secrets.AI_APP_CHECK_REPO }}
-          ref: v1.1.0
+          ref: 58fa57cb0f2c21c0685a6ce64fbf9eb817d229b7 # v1.2.1
           ssh-key: ${{ secrets.AI_APP_CHECK_KEY }}
           path: .ai-app-check
           persist-credentials: false
@@ -55,13 +55,16 @@ jobs:
           command: plugin
           product: welvets
 
-      # ChatGPT needs mcp.json at the zip's root, but Anthropic refuses it in
-      # the plugin folder, so it lives in openai/ and joins the zip here. Both
-      # come from the tagged checkout, so the zip holds only committed files.
+      # Each company reviews only its own files: ChatGPT's package takes its
+      # manifest, server and icons from openai/ and only the shared skills,
+      # README and licence from Claude's plugin folder. git archive reads the
+      # tag, so the zip holds only committed files.
       - name: Build welvets.zip
         run: |
-          mkdir -p dist
-          git archive --format=zip -o dist/welvets.zip --add-file=openai/mcp.json "$TAG:plugins/welvets"
+          mkdir -p dist/pkg
+          git archive --format=tar "$TAG:plugins/welvets" skills README.md LICENSE | tar -x -C dist/pkg
+          git archive --format=tar "$TAG:openai" | tar -x -C dist/pkg
+          (cd dist/pkg && zip -X -q -r ../welvets.zip .)
 
       - uses: ./.ai-app-check
         with:

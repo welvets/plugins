@@ -3,18 +3,32 @@
 import { appendFileSync, readFileSync } from 'node:fs';
 
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const version = read('plugins/welvets/.claude-plugin/plugin.json').version;
+const claudeManifest = 'plugins/welvets/.claude-plugin/plugin.json';
+const openaiManifest = 'openai/plugin.json';
+const version = read(claudeManifest).version;
 const tag = `v${version}`;
 const problems = [];
 
-const openaiVersion = read('plugins/welvets/plugin.json').version;
+const openaiVersion = read(openaiManifest).version;
 if (openaiVersion !== version) {
-  problems.push(`plugins/welvets/plugin.json has version ${openaiVersion}, but plugins/welvets/.claude-plugin/plugin.json has ${version}. Raise both together.`);
+  problems.push(`${openaiManifest} has version ${openaiVersion}, but ${claudeManifest} has ${version}. Raise both together.`);
 }
 
-for (const path of ['.claude-plugin/marketplace.json', '.agents/plugins/marketplace.json']) {
-  const ref = read(path).plugins?.find((plugin) => plugin.name === 'welvets')?.source?.ref;
-  if (ref !== tag) problems.push(`${path} points the welvets plugin at ${ref ?? 'no ref'}, not ${tag}.`);
+// Both marketplaces install the plugin folder of the same commit, so the
+// manifests' version is the one installed version.
+const marketplaces = [
+  ['.claude-plugin/marketplace.json', (source) => source],
+  ['.agents/plugins/marketplace.json', (source) => (source?.source === 'local' ? source.path : undefined)],
+];
+for (const [path, sourcePath] of marketplaces) {
+  const entry = read(path).plugins?.find((plugin) => plugin.name === 'welvets');
+  const found = sourcePath(entry?.source);
+  if (found !== './plugins/welvets') {
+    problems.push(`${path} must list the welvets plugin with the source ./plugins/welvets, not ${JSON.stringify(entry?.source)}.`);
+  }
+  if (entry?.version !== undefined && entry.version !== version) {
+    problems.push(`${path} lists the welvets plugin at version ${entry.version}, but the manifests are at ${version}.`);
+  }
 }
 
 const wanted = process.argv[2];
@@ -24,4 +38,4 @@ for (const problem of problems) console.log(`::error::${problem}`);
 if (problems.length) process.exit(1);
 
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `version=${version}\n`);
-console.log(`Both manifests are at ${version}, and both marketplaces point at ${tag}.`);
+console.log(`Both manifests are at ${version}, and both marketplaces list ./plugins/welvets.`);

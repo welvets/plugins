@@ -8,25 +8,59 @@ organization the event came from, and Welvets publishes one fuller
 enricher: the original event still reaches every welvet as before.
 
 An enricher runs only as a registered version that a workspace owner switches
-on with `set_enricher`; neither `<queen> author test` nor a working copy runs
+on with `welvets:set_enricher`; neither `<queen> author test` nor a working copy runs
 one. A GitHub connection can't serve an enricher, so one that reads GitHub
 fails `provider-incomplete`.
 
-The public reference is
-[Enrichers](https://welvets.com/help/what-welvets-does.md#enrichers). This page
-says when and how to use one. For every field rule, limit and member name,
-follow these sections rather than memory:
+The person can read the public reference at
+[Enrichers](https://welvets.com/help/what-welvets-does.md#enrichers). This
+page says when and how to use one, and the rules below.
 
-- [The enricher package](https://welvets.com/help/what-welvets-does.md#the-enricher-package):
-  `packageType`, `produces`, the two hooks, and the fields required or
-  refused.
-- [How it runs](https://welvets.com/help/what-welvets-does.md#how-it-runs):
-  what `match` and `enrich` get and print, the time limit (5 seconds each),
-  the size cap on additions (16,384 bytes) and how each result counts.
-- [The enriched event](https://welvets.com/help/what-welvets-does.md#the-enriched-event):
-  the `welvets` members an enriched event carries, and the level limit.
-- [When it fails](https://welvets.com/help/what-welvets-does.md#when-it-fails):
-  what happens to an enrichment that fails, and how it is tried again.
+## The rules
+
+**The package** (`welvet.json`):
+
+- `packageType` is `enricher`.
+- `produces` is one `enriched.<name>`, at most 137 characters, where `<name>`
+  is lowercase words joined by hyphens.
+- `runtime` has exactly `match` and `enrich`, and `configSchema` is `{}`.
+- `requiresProviders` names exactly one provider: the one `enrich` reads. A
+  `githubAccess` has only `read` permissions.
+- `events` may list custom and enriched types it can be offered, never its own
+  `produces`.
+- It has none of these fields: `skill`, `runChannelVersion`,
+  `externalEffects`, `requiresProvidersByConfig` or
+  `managedCapabilitiesByConfig`.
+
+**How it runs:**
+
+- `match` gets the same input as a welvet's `match`, with `config: {}` and no
+  keys. It runs once, for at most 5 seconds, and prints `{"matched": true}` or
+  `{"matched": false}` with no `ownershipKey`. One that prints a key counts as
+  no match.
+- `enrich` runs after a granted match, for at most 5 seconds, with no
+  `workdir`, no `final` and no run channel. `event.welvets.tokens` holds one
+  access key: the workspace's connection of its provider, for the organization
+  the event came from.
+- The result is `{}`, `{"additions": null}` or `{"additions": {}}` for nothing
+  to add, or `{"additions": {…}}`. The additions are at most 16,384 bytes,
+  measured as JSON in which `<`, `>`, `&`, U+2028 and U+2029 are escaped as
+  `\uXXXX`.
+- Enrichers are never offered the schedule tick.
+
+**The enriched event** keeps the original event's body as it is, and its
+`welvets` field adds:
+
+- `kind`: `{"provider": "enriched", "entity": "<name>"}`;
+- `level`: one more than the event it was made from; an event from a tool is
+  level 0;
+- `original`: `{"eventId", "kind"}` of the event it was made from;
+- `enricher`: `{"id", "version"}` of the enricher;
+- `enrichedBy`: the ids of every enricher in the chain;
+- `enriched`: each enricher's additions in the chain, by its `<name>`.
+
+One original gets at most one event from each enricher, even when `enrich` is
+tried again or the enricher is upgraded.
 
 ## When to write one
 
@@ -98,7 +132,7 @@ events carry, such as the Linear agent session id.
   its source for an enriched event, so one enricher can build on another's
   enriched event.
 - The workspace's level limit is 3 by default, and an owner can set it from 1
-  to 10 with `set_enrichment_level_limit`. An enriched event above the limit
+  to 10 with `welvets:set_enrichment_level_limit`. An enriched event above the limit
   is refused.
 - An enricher is never offered an event it had a hand in: its own output, or
   anything built on it.
@@ -108,15 +142,18 @@ events carry, such as the Linear agent session id.
 
 ## When it fails
 
-When `enrich` fails or runs out of time, nothing is published. The failure
-shows on the original event in Activity and in `list_failures` with
-`kind: "enrichment"`, and welvets waiting for the enriched event don't run for
-it. Welvets that listen to the raw event still get it.
+When `enrich` exits above 0 or can't start, prints anything but a valid
+result, returns too much or runs out of time, nothing is published. The
+failure shows on the original event in Activity and in `welvets:list_failures`
+with `kind: "enrichment"`, and welvets waiting for the enriched event don't run
+for it. Welvets that listen to the raw event still get it. `time_limit`,
+`nonzero_exit` and `lost` are tried again by themselves, 3 tries in all, the
+first included, within 24 hours of the original event.
 
 The same happens, and `enrich` never runs, when the workspace has no
 connection of the enricher's provider for the organization the event came
 from. Once that organization is connected, someone with `manage` access can
-try the failure again with `retry_failure`, within a day of the event.
+try the failure again with `welvets:retry_failure`, within a day of the event.
 
 ## Worked sketch: the Linear ticket's project
 

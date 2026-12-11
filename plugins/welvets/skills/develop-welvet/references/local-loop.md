@@ -8,8 +8,18 @@
 - Focused tests
 - Attach a working copy
 
-`<queen>` is the Queen program's full path, as `SKILL.md` explains. The
-public reference for its commands is https://welvets.com/help/tools.md.
+`<queen>` is the Queen program's full path, as `SKILL.md` explains. A new
+install puts it here, where `<name>` is the Queen's name, or `default` for a
+Queen installed without one:
+
+| System | Program |
+| --- | --- |
+| Windows | `"$env:SystemDrive\welvets-queen\<name>\b\welvets-queen.exe"` in PowerShell, usually `C:\welvets-queen\<name>\b\welvets-queen.exe` |
+| macOS | `"$HOME/Library/Application Support/WQ/<name>/b/welvets-queen"`, in quotes because it has a space |
+| Linux | `~/.local/share/wq/<name>/b/welvets-queen`, or `$XDG_DATA_HOME/wq/<name>/b/welvets-queen` when `XDG_DATA_HOME` is set |
+
+In PowerShell, put `&` before a path in quotes to run it. The person can read
+every Queen command at https://welvets.com/help/tools.md.
 
 ## Expected signals
 
@@ -118,7 +128,7 @@ after valid saves. An invalid build leaves the last valid copy in use. Don't
 run it beside the author-test watcher unless both kinds of feedback are
 needed and the double build is worth it.
 
-When the Welvets MCP tools are connected, call `list_library` after attaching
+When the Welvets MCP tools are connected, call `welvets:list_library` after attaching
 and confirm the expected `working` row and revision. This read doesn't permit
 activating it in a Habitat.
 

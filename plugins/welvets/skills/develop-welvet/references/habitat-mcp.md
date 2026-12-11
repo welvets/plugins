@@ -16,11 +16,11 @@ Habitat to make room.
 
 Use the Welvets MCP tools in this order:
 
-1. `whoami` to confirm the workspace and the access level.
-2. `list_queens` to confirm the local Queen is online and can run the welvet.
+1. `welvets:whoami` to confirm the workspace and the access level.
+2. `welvets:list_queens` to confirm the local Queen is online and can run the welvet.
 3. Attach or sync the ready folder locally.
-4. `list_library` to find the matching working-copy row.
-5. `list_habitats`, and `get_habitat` when needed, to look at the target and
+4. `welvets:list_library` to find the matching working-copy row.
+5. `welvets:list_habitats`, and `welvets:get_habitat` when needed, to look at the target and
    its current activations.
 
 `manage` access is needed only to change activations. `read` access is enough
@@ -28,10 +28,10 @@ to look, to preview a move and to watch runs.
 
 ## Pick the exact working revision
 
-From `list_library`, pick the row that matches the welvet id, the local Queen
+From `welvets:list_library`, pick the row that matches the welvet id, the local Queen
 and the current working revision. Use `version: "working"` and copy its
 `runtimeSource` object exactly into the activation call. The tools accept the
-display fields `list_library` returns, but only `type`, `queenId`, `channel`
+display fields `welvets:list_library` returns, but only `type`, `queenId`, `channel`
 and `revision` decide anything. Never build those fields from memory and
 never give a source path.
 
@@ -48,21 +48,21 @@ Before calling a tool that changes something:
 
 ## Create or change an activation safely
 
-For a new activation, call `activate_welvet` with the chosen `habitat`,
+For a new activation, call `welvets:activate_welvet` with the chosen `habitat`,
 `welvetId`, exact `version`, the listed `runtimeSource`, reviewed `overrides`,
 and the intended `enabled` value. Package rows have no `runtimeSource`;
 leaving it out keeps the package behaviour.
 
 To move an existing activation to another version or source:
 
-1. Optionally, call `preview_welvet_update` with `habitat`, `activationId`,
+1. Optionally, call `welvets:preview_welvet_update` with `habitat`, `activationId`,
    `targetVersion` and the chosen working-copy `runtimeSource` (leave
    `runtimeSource` out when the target is a package). Without writing, it
    shows the `overrides` the move would carry over, their `origins`, the
    `omissions` and any `configErrors`. Preview first when the schema changed
    or the person wants to approve the mapping, and make every omission
    intentional before writing.
-2. Check whether anything is running: call `list_runs` with
+2. Check whether anything is running: call `welvets:list_runs` with
    `status: "working"`, `habitat` and `welvet` for this activation. With
    `status` working, the list is every matching run working now, in one page
    with no `nextCursor`. If `runs` isn't empty, wait for them to finish or
@@ -70,7 +70,7 @@ To move an existing activation to another version or source:
    true, more are working than were returned. Events still `queued` or
    `checking`, or arriving during the move, are not in this list, so move
    during a quiet moment.
-3. Call `update_activation` with `habitat`, `activationId` and the exact
+3. Call `welvets:update_activation` with `habitat`, `activationId` and the exact
    target `version`. For a working-copy target, pass the listed
    `runtimeSource`. To change a working-copy activation to a package, pass
    `runtimeSource: {"type":"package"}`. Leave `runtimeSource` out only to keep
@@ -93,7 +93,7 @@ cover this exact change to an existing activation.
 
 If a preview or update reports a stale token, an unavailable source, a
 mismatch, a missing activation or another workspace, make no substitute
-change. Refresh `list_library` and `get_habitat`, then preview again. Ask the
+change. Refresh `welvets:list_library` and `welvets:get_habitat`, then preview again. Ask the
 person when the refreshed target differs from what they allowed.
 
 ## GitHub agent before the first run
@@ -104,19 +104,19 @@ token can do no more than that app's installation was granted. Declare
 `githubAccess` before activating, then, with the activation created
 `enabled: false`:
 
-1. `list_agents`. To reuse an installed GitHub agent, go to step 4.
-2. `prepare_agent` with `provider: "github"` and
+1. `welvets:list_agents`. To reuse an installed GitHub agent, go to step 4.
+2. `welvets:prepare_agent` with `provider: "github"` and
    `githubAccess: {"activations": [{"habitatId": "…", "activationId": "…"}]}`,
    so the app asks for exactly the welvet's access.
 3. Tell the person in one sentence what the agent is for and give them
    `finishUrl`: they create the app on GitHub and install it in their
    browser. Give no terminal command and never ask for a key. Then call
-   `list_agents` with its `agentId` until its `status` is `waiting-for-event`
+   `welvets:list_agents` with its `agentId` until its `status` is `waiting-for-event`
    or `ready`.
-4. `bind_agent` with the agent and the activation. On
+4. `welvets:bind_agent` with the agent and the activation. On
    `github-access-missing`, tell the person what the error's `details` list to
    allow, then bind again.
-5. `get_habitat`: the activation's `agents.github` is the agent's id. Only
+5. `welvets:get_habitat`: the activation's `agents.github` is the agent's id. Only
    then turn the activation on and trigger a test.
 
 Each agent is one GitHub App, and GitHub shows its name on everything a bound
@@ -132,11 +132,11 @@ side effect without permission.
 
 Then use:
 
-1. `list_runs` filtered to the Habitat and welvet, with `status: "working"`
+1. `welvets:list_runs` filtered to the Habitat and welvet, with `status: "working"`
    for the runs in progress now;
-2. `get_run` for the chosen run;
-3. `list_tasks` when it is unclear which task belongs to it;
-4. `get_task` for the exact task output, continuing its log with the last
+2. `welvets:get_run` for the chosen run;
+3. `welvets:list_tasks` when it is unclear which task belongs to it;
+4. `welvets:get_task` for the exact task output, continuing its log with the last
    page's `nextSeq` as `logAfterSeq`.
 
 Report whether the trigger was seen, the run's outcome, and the log lines that

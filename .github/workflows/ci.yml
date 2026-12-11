@@ -27,13 +27,13 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: Check that both manifests and both marketplaces agree on the version
+      - name: Check that both manifests agree on the version and both marketplaces list the plugin folder
         run: node .github/scripts/version.mjs
 
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
           repository: ${{ secrets.AI_APP_CHECK_REPO }}
-          ref: v1.1.0
+          ref: 58fa57cb0f2c21c0685a6ce64fbf9eb817d229b7 # v1.2.1
           ssh-key: ${{ secrets.AI_APP_CHECK_KEY }}
           path: .ai-app-check
           persist-credentials: false
